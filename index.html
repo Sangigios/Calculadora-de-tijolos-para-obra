@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Tijolos - Gerenciador Profissional com Vãos</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="icon" type="image/png" href="tijolos.png">
+    <link rel="apple-touch-icon" href="tijolos.png">
+
+</head>
+<body>
+
+    <main class="container">
+        <header id="main-header">
+            <h1>🧱 Sistema de Planejamento de Obra</h1>
+            <p>Cadastre seus materiais, organize suas paredes deduzindo vãos e gerencie múltiplos projetos.</p>
+        </header>
+
+        <section class="form-section" id="section-bricks-form">
+            <h2>1. Cadastrar Catálogo de Tijolos</h2>
+            <form id="brick-form">
+                <div class="input-group">
+                    <label for="brick-name">Nome/Modelo do Tijolo:</label>
+                    <input type="text" id="brick-name" placeholder="Ex: Baiano 8 Furos" required>
+                </div>
+
+                <div class="dimensions-grid">
+                    <div class="input-group">
+                        <label for="length">Comprimento (cm):</label>
+                        <input type="number" id="length" step="0.1" placeholder="Ex: 19" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="width">Largura (cm):</label>
+                        <input type="number" id="width" step="0.1" placeholder="Ex: 9" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="height">Altura (cm):</label>
+                        <input type="number" id="height" step="0.1" placeholder="Ex: 19" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">Cadastrar Tijolo</button>
+            </form>
+        </section>
+
+        <section class="table-section" id="section-bricks-table">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 2px solid #ecf0f1; padding-bottom: 8px;">
+                <h2 style="margin: 0; border: none; padding: 0;">Tijolos Disponíveis</h2>
+                <button id="btn-clear-bricks" style="background-color: #7f8c8d; color: white; border: none; padding: 6px 12px; font-weight: bold; border-radius: 4px; cursor: pointer; font-size: 13px;">🗑️ Limpar Catálogo</button>
+            </div>
+            <div class="table-wrapper">
+                <table id="bricks-table">
+                    <thead>
+                        <tr>
+                            <th>Nº (ID)</th>
+                            <th>Nome</th>
+                            <th>Dimensões</th>
+                            <th>Por m² (Deitado)</th>
+                            <th>Por m² (Em Pé)</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="form-section calc-box" id="section-walls-form">
+            <h2>2. Gerenciar Obras e Adicionar Paredes</h2>
+            
+            <div style="background-color: #f8fafc; padding: 15px; border-radius: 6px; margin-bottom: 20px; border: 1px solid #e2e8f0;">
+                <div class="dimensions-grid" style="margin-bottom: 10px;">
+                    <div class="input-group">
+                        <label for="project-selector" style="color: #2980b9;">Selecione uma Obra Existente:</label>
+                        <select id="project-selector">
+                            </select>
+                    </div>
+                    <div class="input-group" style="display: flex; align-items: flex-end;">
+                        <button type="button" id="btn-new-project-blank" style="background-color: #e67e22; color: white; border: none; padding: 11px 20px; font-weight: bold; border-radius: 4px; cursor: pointer; width: 100%;">➕ Nova Obra (Limpar Tela)</button>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="project-name">Nome para Criar ou Renomear Obra:</label>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" id="project-name" placeholder="Ex: Residência Cláudio - Fase 1" style="border: 2px solid #3498db; font-weight: bold; flex: 1; margin: 0;">
+                        <button type="button" id="btn-save-project-name" style="background-color: #3498db; color: white; border: none; padding: 10px 20px; font-weight: bold; border-radius: 4px; cursor: pointer;">💾 Salvar Nome</button>
+                    </div>
+                </div>
+            </div>
+
+            <form id="wall-form">
+                <h3 style="font-size: 16px; color: #2c3e50; margin-bottom: 10px;">Dimensões da Alvenaria Bruta</h3>
+                <div class="dimensions-grid">
+                    <div class="input-group">
+                        <label for="wall-name">Identificação da Parede:</label>
+                        <input type="text" id="wall-name" placeholder="Ex: Parede 1 / Sala" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="wall-length">Comprimento (m):</label>
+                        <input type="number" id="wall-length" step="0.01" placeholder="Ex: 4.50" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="wall-height">Altura/Pé-Direito (m):</label>
+                        <input type="number" id="wall-height" step="0.01" placeholder="Ex: 2.80" required>
+                    </div>
+                </div>
+
+                <h3 style="font-size: 16px; color: #c0392b; margin-top: 15px; margin-bottom: 10px; border-top: 1px dashed #ddd; padding-top: 10px;">🚪 Portas nesta parede (Se houver)</h3>
+                <div class="dimensions-grid" style="background-color: #fdf2f2; padding: 12px; border-radius: 4px;">
+                    <div class="input-group">
+                        <label for="door-qty">Quantidade de Portas:</label>
+                        <input type="number" id="door-qty" min="0" value="0">
+                    </div>
+                    <div class="input-group">
+                        <label for="door-width">Largura da Porta (m):</label>
+                        <input type="number" id="door-width" step="0.01" value="0.80">
+                    </div>
+                    <div class="input-group">
+                        <label for="door-height">Altura da Porta (m):</label>
+                        <input type="number" id="door-height" step="0.01" value="2.10">
+                    </div>
+                </div>
+
+                <h3 style="font-size: 16px; color: #2980b9; margin-top: 15px; margin-bottom: 10px; border-top: 1px dashed #ddd; padding-top: 10px;">🪟 Janelas nesta parede (Se houver)</h3>
+                <div class="dimensions-grid" style="background-color: #f4f9fd; padding: 12px; border-radius: 4px;">
+                    <div class="input-group">
+                        <label for="window-qty">Quantidade de Janelas:</label>
+                        <input type="number" id="window-qty" min="0" value="0">
+                    </div>
+                    <div class="input-group">
+                        <label Gathering for="window-width">Largura da Janela (m):</label>
+                        <input type="number" id="window-width" step="0.01" value="1.50">
+                    </div>
+                    <div class="input-group">
+                        <label for="window-height">Altura da Janela (m):</label>
+                        <input type="number" id="window-height" step="0.01" value="1.20">
+                    </div>
+                </div>
+
+                <div class="dimensions-grid" style="margin-top: 15px;">
+                    <div class="input-group">
+                        <label for="wall-brick-id">Nº (ID) do Tijolo:</label>
+                        <input type="number" id="wall-brick-id" placeholder="Ex: 1" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="wall-pos">Posição do Assentamento:</label>
+                        <select id="wall-pos" required>
+                            <option value="deitado">Deitado</option>
+                            <option value="pe">Em Pé</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" style="background: #27ae60; color: white; border: none; padding: 12px; font-size: 16px; font-weight: bold; border-radius: 4px; cursor: pointer; width: 100%; margin-top: 10px;">Adicionar Parede com Descontos</button>
+            </form>
+        </section>
+
+        <section class="table-section" style="border-top: 4px solid #2980b9;" id="pdf-report-area">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 2px solid #ecf0f1; padding-bottom: 8px;">
+                <div>
+                    <h2 style="margin: 0; border: none; padding: 0;">Resumo da Obra</h2>
+                    <h3 id="pdf-project-title" style="color: #2980b9; margin-top: 4px; font-size: 18px; font-weight: bold;">Obra: Nova Obra Sem Nome</h3>
+                </div>
+                <div class="action-buttons no-print">
+                    <button id="btn-print-pdf" class="btn-pdf">📄 Gerar PDF</button>
+                    <button id="btn-clear-obra" style="background-color: #c0392b; color: white; border: none; padding: 8px 15px; font-weight: bold; border-radius: 4px; cursor: pointer;">🗑️ Excluir Esta Obra</button>
+                </div>
+            </div>
+            
+            <div class="table-wrapper">
+                <table id="walls-table">
+                    <thead>
+                        <tr>
+                            <th>Parede</th>
+                            <th>Área Bruta</th>
+                            <th>Deduções (Vãos)</th>
+                            <th>Área Líquida</th>
+                            <th>Tijolo / Posição</th>
+                            <th>Total Tijolos</th>
+                            <th class="no-print">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </div>
+
+            <div id="total-general-box" style="margin-top: 20px; padding: 15px; background-color: #ebf5fb; border-left: 5px solid #2980b9; color: #2c3e50; font-size: 18px; display: none;">
+                </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
